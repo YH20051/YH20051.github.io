@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康提示</title>
+    <style>
+        /* 弹窗样式 */
+        .popup {
+            position: fixed;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            font-family: "微软雅黑", sans-serif;
+            max-width: 200px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .popup button {
+            margin-top: 10px;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        .popup button:hover {
+            background-color: #0056b3;
+        }
+        /* 弹窗淡入动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        /* 背景颜色列表（对应Python中的bg_colors） */
+        .bg-lightpink { background-color: lightpink; }
+        .bg-skyblue { background-color: skyblue; }
+        .bg-lightgreen { background-color: lightgreen; }
+        .bg-lavender { background-color: lavender; }
+        .bg-lightyellow { background-color: lightyellow; }
+        .bg-plum { background-color: plum; }
+        .bg-coral { background-color: coral; }
+        .bg-bisque { background-color: bisque; }
+        .bg-aquamarine { background-color: aquamarine; }
+        .bg-mistyrose { background-color: mistyrose; }
+        .bg-honeydew { background-color: honeydew; }
+        .bg-lavenderblush { background-color: lavenderblush; }
+        .bg-oldlace { background-color: oldlace; }
+    </style>
+</head>
+<body>
+    <script>
+        // 步骤2：定义提示文本（对应Python中的tips）
+        const tips = [
+            "请注意休息~",
+            "多喝水哦~",
+            "记得活动一下~",
+            "保护眼睛很重要~",
+            "工作辛苦了~",
+            "你好开心哦~",
+            "注意坐姿！",
+            "记得保存工作！"
+        ];
+
+        // 步骤3：背景颜色列表（对应Python中的bg_colors）
+        const bgColors = [
+            "bg-lightpink", "bg-skyblue", "bg-lightgreen", "bg-lavender",
+            "bg-lightyellow", "bg-plum", "bg-coral", "bg-bisque", "bg-aquamarine",
+            "bg-mistyrose", "bg-honeydew", "bg-lavenderblush", "bg-oldlace"
+        ];
+
+        // 步骤4：显示弹窗的函数（对应Python中的show_warm_tip）
+        function showWarmTip(tipText) {
+            const popup = document.createElement("div");
+            popup.className = `popup ${randomChoice(bgColors)}`;
+            popup.innerHTML = `
+                <div>${tipText}</div>
+                <button onclick="this.parentElement.remove()">好的</button>
+            `;
+            // 随机位置（对应Python中的random.randint）
+            const x = Math.floor(Math.random() * (window.innerWidth - 200)) + 50;
+            const y = Math.floor(Math.random() * (window.innerHeight - 100)) + 50;
+            popup.style.left = `${x}px`;
+            popup.style.top = `${y}px`;
+            document.body.appendChild(popup);
+        }
+
+        // 步骤5：随机选择函数（辅助函数）
+        function randomChoice(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        // 步骤6：调度弹窗的函数（对应Python中的schedule_popups）
+        function schedulePopups(interval, count) {
+            if (count > 0) {
+                const tipText = randomChoice(tips);
+                showWarmTip(tipText);
+                setTimeout(() => {
+                    schedulePopups(interval, count - 1);
+                }, interval);
+            }
+        }
+
+        // 步骤7：启动程序（对应Python中的main）
+        schedulePopups(5000, 100); // 每5秒弹一次，共弹100次
+    </script>
+</body>
+</html>
